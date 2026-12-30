@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PintarKuy - Belajar SD & SMP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcs.com"></script>
+    <!-- Google Fonts: Nunito & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: '#3B82F6',
+                        brandYellow: '#FACC15',
+                        brandGreen: '#22C55E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #E2E8F0;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Mobile App Shell Simulation on Desktop */
+        @media (min-width: 640px) {
+            body {
+                display: flex;
+                justify-content: center;
+                padding: 16px 0;
+            }
+            #app-shell {
+                width: 100%;
+                max-width: 440px;
+                min-height: 820px;
+                border-radius: 32px;
+                overflow: hidden;
+                box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+                border: 6px solid #1E293B;
+            }
+        }
+        #app-shell {
+            background-color: #F8FAFC;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tap-scale { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .tap-scale:active { transform: scale(0.96); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+        @keyframes bounceShort {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .animate-pop { animation: bounceShort 0.35s ease; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <div id="app-shell">
+        <!-- ==================== HEADER & PROFIL SISWA ==================== -->
+        <header class="sticky top-0 z-30 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 text-white px-4 pt-4 pb-3.5 rounded-b-3xl shadow-md">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Profil Siswa -->
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <button onclick="openProfileModal()" class="w-11 h-11 rounded-2xl bg-yellow-400 text-slate-900 font-display font-black text-xl flex items-center justify-center shadow-md border-2 border-white tap-scale shrink-0" title="Ubah Profil">
+                        <span id="header-avatar">😊</span>
+                    </button>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <h1 id="header-name" class="font-display font-extrabold text-base truncate leading-tight">Siswa Pintar</h1>
+                            <button onclick="openProfileModal()" class="text-sky-100 hover:text-white text-[11px] bg-white/20 px-1.5 py-0.5 rounded-md font-semibold">Edit</button>
+                        </div>
+                        <p class="text-[11px] text-sky-100 font-medium">Ayo semangat belajar hari ini!</p>
+                    </div>
+                </div>
+
+                <!-- XP & Streak Badges -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center gap-1 bg-white/20 backdrop-blur-sm px-2.5 py-1.5 rounded-xl border border-white/25" title="Streak Harian">
+                        <span class="text-sm leading-none">🔥</span>
+                        <span id="header-streak" class="font-display font-extrabold text-xs">1</span>
+                    </div>
+                    <div id="xp-badge" class="flex items-center gap-1 bg-yellow-400 text-slate-900 px-2.5 py-1.5 rounded-xl shadow-sm font-display font-black text-xs" title="Total Poin Bintang">
+                        <span class="text-sm leading-none">⭐</span>
+                        <span id="header-xp">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-36">
+
+            <!-- VIEW 1: BERANDA -->
+            <section id="view-home" class="space-y-4 animate-fade-in">
+                <!-- Banner Semangat -->
+                <div class="bg-gradient-to-br from-emerald-500 to-green-600 text-white p-4 rounded-3xl shadow-md relative overflow-hidden">
+                    <div class="relative z-10 max-w-[78%]">
+                        <span class="inline-block px-2 py-0.5 bg-white/25 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1">PintarKuy App</span>
+                        <h2 class="font-display font-black text-lg leading-snug">Belajar Jadi Seru & Mudah!</h2>
+                        <p class="text-xs text-emerald-50 mt-1">Pilih jenjangmu, baca rangkuman singkat, lalu kumpulkan bintang XP sebanyak mungkin.</p>
+                    </div>
+                    <div class="text-6xl absolute -right-1 bottom-1 opacity-90 select-none">🎓</div>
+                </div>
+
+                <!-- Pilihan Jenjang Besar (SD / SMP) -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display font-extrabold text-sm text-slate-800">Pilih Jenjang Sekolah</h3>
+                        <span class="text-[11px] font-semibold text-blue-600">Kurikulum Merdeka</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="btn-level-SD" onclick="setLevel('SD')" class="tap-scale p-3.5 rounded-2xl border-2 text-left transition shadow-sm bg-blue-50 border-blue-500">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-2xl">🎒</span>
+                                <span id="badge-SD" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">Aktif</span>
+                            </div>
+                            <div class="font-display font-black text-base text-slate-900">SD</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Kelas 1 – 6</div>
+                        </button>
+
+                        <button id="btn-level-SMP" onclick="setLevel('SMP')" class="tap-scale p-3.5 rounded-2xl border-2 text-left transition shadow-sm bg-white border-slate-200 hover:border-blue-300">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-2xl">📚</span>
+                                <span id="badge-SMP" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">Aktif</span>
+                            </div>
+                            <div class="font-display font-black text-base text-slate-900">SMP</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Kelas 7 – 9</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Daftar Mata Pelajaran -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 id="subjects-heading" class="font-display font-extrabold text-sm text-slate-800">Mata Pelajaran SD</h3>
+                        <span class="text-[11px] text-slate-500 font-medium">4 Mapel Tersedia</span>
+                    </div>
+                    <div id="subjects-grid" class="grid grid-cols-2 gap-3">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: DETAIL MAPEL (FLASHCARD MATERI & TOMBOL KUIS) -->
+            <section id="view-subject" class="hidden space-y-4 animate-fade-in">
+                <button onclick="navigate('home')" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-blue-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs tap-scale">
+                    <span>←</span> Kembali ke Beranda
+                </button>
+
+                <div id="subject-hero" class="p-4 rounded-3xl text-white shadow-md flex items-center gap-3.5">
+                    <div id="subject-hero-icon" class="w-14 h-14 rounded-2xl bg-white/25 flex items-center justify-center text-3xl shrink-0">📐</div>
+                    <div>
+                        <span id="subject-hero-level" class="text-[10px] font-bold uppercase tracking-wider bg-white/25 px-2 py-0.5 rounded-full">SD</span>
+                        <h2 id="subject-hero-title" class="font-display font-black text-lg leading-tight mt-0.5">Matematika Dasar</h2>
+                        <p id="subject-hero-desc" class="text-xs text-white/90 mt-0.5">Ringkasan materi & latihan soal.</p>
+                    </div>
+                </div>
+
+                <!-- Sub-tab Materi Ringkas vs Mulai Kuis -->
+                <div class="bg-yellow-50 border-2 border-yellow-300 p-3.5 rounded-2xl flex items-center justify-between gap-3">
+                    <div>
+                        <div class="font-display font-extrabold text-sm text-slate-900">Siap Uji Kemampuan?</div>
+                        <div class="text-[11px] text-slate-600">5 soal pilihan ganda • +10 XP per jawaban benar!</div>
+                    </div>
+                    <button onclick="startQuiz(currentSubjectId)" class="tap-scale px-4 py-2.5 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-display font-black text-xs rounded-xl shadow-sm shrink-0">
+                        Mulai Kuis 🚀
+                    </button>
+                </div>
+
+                <!-- Flashcards Materi -->
+                <div class="space-y-3">
+                    <h3 class="font-display font-extrabold text-sm text-slate-800 flex items-center gap-1.5">
+                        <span>💡</span> Flashcard Rangkuman Materi
+                    </h3>
+                    <div id="flashcards-container" class="space-y-3">
+                        <!-- Diisi otomatis via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 3: KUIS CEPAT (PILIH KUIS) -->
+            <section id="view-quiz-menu" class="hidden space-y-4 animate-fade-in">
+                <div>
+                    <h2 class="font-display font-black text-xl text-slate-900">Kuis Cepat ⚡</h2>
+                    <p class="text-xs text-slate-500">Pilih mata pelajaran untuk langsung mengerjakan kuis dan kumpulkan bintang XP!</p>
+                </div>
+                <div id="quiz-menu-list" class="space-y-2.5">
+                    <!-- Diisi otomatis via JavaScript -->
+                </div>
+            </section>
+
+            <!-- VIEW 4: TAMPILAN KUIS INTERAKTIF -->
+            <section id="view-quiz-play" class="hidden space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <button onclick="exitQuiz()" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-white px-3 py-1.5 rounded-xl border border-slate-200 tap-scale">
+                        ✕ Keluar
+                    </button>
+                    <span id="quiz-subject-badge" class="text-xs font-bold text-blue-700 bg-blue-100 px-3 py-1 rounded-full">Matematika</span>
+                </div>
+
+                <!-- Progress Bar Kuis -->
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs space-y-1.5">
+                    <div class="flex justify-between text-xs font-bold text-slate-600">
+                        <span id="quiz-step-text">Soal 1 dari 5</span>
+                        <span id="quiz-xp-earned" class="text-amber-600">+0 XP</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-green-500 rounded-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu Soal -->
+                <div class="bg-white p-5 rounded-3xl border-2 border-slate-200 shadow-sm space-y-4">
+                    <h3 id="quiz-question" class="font-display font-extrabold text-base text-slate-900 leading-snug">
+                        Pertanyaan akan muncul di sini...
+                    </h3>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="quiz-options" class="space-y-2.5">
+                        <!-- Diisi via JS -->
+                    </div>
+
+                    <!-- Umpan Balik Langsung -->
+                    <div id="quiz-feedback" class="hidden p-3.5 rounded-2xl text-xs leading-relaxed border">
+                        <div id="quiz-feedback-title" class="font-display font-black text-sm mb-0.5"></div>
+                        <p id="quiz-feedback-text"></p>
+                    </div>
+
+                    <!-- Tombol Lanjut -->
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-display font-black text-sm rounded-2xl shadow-md tap-scale">
+                        Soal Berikutnya →
+                    </button>
+                </div>
+            </section>
+
+            <!-- VIEW 5: HASIL KUIS -->
+            <section id="view-quiz-result" class="hidden animate-fade-in">
+                <div class="bg-white p-6 rounded-3xl border-2 border-slate-200 shadow-md text-center space-y-4">
+                    <div id="result-emoji" class="text-6xl">🎉</div>
+                    <div>
+                        <h2 id="result-title" class="font-display font-black text-2xl text-slate-900">Hebat Sekali!</h2>
+                        <p id="result-subtitle" class="text-xs text-slate-500 mt-1">Kamu sudah menyelesaikan kuis dengan baik.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="bg-blue-50 p-3 rounded-2xl border border-blue-100">
+                            <div class="text-[11px] font-bold text-blue-600">Jawaban Benar</div>
+                            <div id="result-score" class="font-display font-black text-2xl text-slate-900">5/5</div>
+                        </div>
+                        <div class="bg-yellow-50 p-3 rounded-2xl border border-yellow-200">
+                            <div class="text-[11px] font-bold text-amber-700">Bintang Didapat</div>
+                            <div id="result-xp" class="font-display font-black text-2xl text-amber-600">+50 XP</div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <button onclick="startQuiz(currentSubjectId)" class="w-full py-3 bg-blue-600 text-white font-display font-black text-sm rounded-2xl shadow-md tap-scale">
+                            Ulangi Kuis 🔄
+                        </button>
+                        <button onclick="navigate('home')" class="w-full py-3 bg-slate-100 text-slate-700 font-display font-bold text-sm rounded-2xl tap-scale">
+                            Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: PROGRES & SKOR -->
+            <section id="view-progress" class="hidden space-y-4 animate-fade-in">
+                <div>
+                    <h2 class="font-display font-black text-xl text-slate-900">Progres Belajarku 🏆</h2>
+                    <p class="text-xs text-slate-500">Pantau pencapaian bintang XP dan skor terbaik tiap mata pelajaran.</p>
+                </div>
+
+                <!-- Ringkasan XP & Level -->
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-4 rounded-3xl shadow-md space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-semibold text-blue-100">Total Bintang (XP)</div>
+                            <div id="prog-total-xp" class="font-display font-black text-3xl">0 XP</div>
+                        </div>
+                        <div class="bg-white/20 px-3 py-2 rounded-2xl text-center">
+                            <div class="text-[10px] font-bold uppercase text-blue-100">Streak</div>
+                            <div class="font-display font-black text-lg">🔥 <span id="prog-streak">1</span> hari</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] font-semibold mb-1 text-blue-100">
+                            <span id="prog-rank-label">Pemula Rajin</span>
+                            <span id="prog-next-rank">Target: 100 XP</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                            <div id="prog-rank-bar" class="h-full bg-yellow-400 rounded-full transition-all" style="width: 10%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Skor Terbaik -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-sm text-slate-800">Skor Terbaik per Mapel</h3>
+                    <div id="progress-scores-list" class="space-y-2">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 7: INFO & PENGATURAN -->
+            <section id="view-settings" class="hidden space-y-4 animate-fade-in">
+                <div>
+                    <h2 class="font-display font-black text-xl text-slate-900">Info & Pengaturan ⚙️</h2>
+                    <p class="text-xs text-slate-500">Atur profil siswa dan lihat kesiapan rilis Google Play Store.</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+                    <h3 class="font-display font-extrabold text-sm text-slate-800">Profil Siswa</h3>
+                    <button onclick="openProfileModal()" class="w-full flex items-center justify-between p-3 bg-slate-50 rounded-2xl border border-slate-200 hover:bg-blue-50 transition tap-scale">
+                        <div class="flex items-center gap-3">
+                            <span id="settings-avatar" class="text-2xl">😊</span>
+                            <div class="text-left">
+                                <div id="settings-name" class="font-bold text-sm text-slate-900">Siswa Pintar</div>
+                                <div class="text-[11px] text-slate-500">Ketuk untuk ubah nama & avatar</div>
+                            </div>
+                        </div>
+                        <span class="text-blue-600 font-bold text-xs">Edit →</span>
+                    </button>
+                </div>
+
+                <!-- Info AdMob Families Policy -->
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-3xl space-y-2">
+                    <div class="flex items-center gap-2 text-blue-800 font-display font-extrabold text-sm">
+                        <span>🛡️</span> Ramah Anak & Play Store Ready
+                    </div>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        Aplikasi <strong>PintarKuy</strong> dirancang dengan tampilan mobile-first yang mudah dibungkus ke format <code>.aab</code> menggunakan <strong>Capacitor</strong>, <strong>PWABuilder</strong>, atau <strong>Android Studio (WebView)</strong>.
+                    </p>
+                    <p class="text-xs text-slate-700 leading-relaxed">
+                        <strong>Catatan Monetisasi AdMob:</strong> Saat menambahkan iklan asli di Android, aktifkan setelan <em>Child-Directed Treatment (COPPA)</em> dan <em>Google Play Families Policy</em> agar iklan yang muncul 100% aman untuk anak SD & SMP.
+                    </p>
+                </div>
+
+                <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs">
+                    <button onclick="resetProgress()" class="w-full py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs rounded-xl border border-rose-200 transition tap-scale">
+                        Reset Semua Poin & Progres Belajar
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==================== SLOT IKLAN RAMAH ANAK (FOOTER BANNER) ==================== -->
+        <div class="fixed sm:absolute bottom-[64px] left-0 right-0 z-20 px-3 pb-1.5 pointer-events-none">
+            <div class="pointer-events-auto bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-1.5 shadow-sm flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 text-[9px] font-black rounded uppercase shrink-0">Iklan</span>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-bold text-slate-800 truncate">Slot Banner AdMob (Families Policy)</p>
+                        <p class="text-[9px] text-slate-500 truncate">Area iklan ramah anak • Non-intrusif di bagian bawah</p>
+                    </div>
+                </div>
+                <span class="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-lg shrink-0">320×50</span>
+            </div>
+        </div>
+
+        <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+        <nav class="fixed sm:absolute bottom-0 left-0 right-0 z-30 h-[64px] bg-white border-t border-slate-200 px-2 flex items-center justify-around shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+            <button onclick="navigate('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-blue-600 tap-scale">
+                <span class="text-xl leading-none mb-0.5">🏠</span>
+                <span class="text-[10px] font-extrabold">Beranda</span>
+            </button>
+            <button onclick="navigate('quiz-menu')" id="nav-quiz-menu" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-400 tap-scale">
+                <span class="text-xl leading-none mb-0.5">⚡</span>
+                <span class="text-[10px] font-bold">Kuis Cepat</span>
+            </button>
+            <button onclick="navigate('progress')" id="nav-progress" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-400 tap-scale">
+                <span class="text-xl leading-none mb-0.5">🏆</span>
+                <span class="text-[10px] font-bold">Progres</span>
+            </button>
+            <button onclick="navigate('settings')" id="nav-settings" class="nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-400 tap-scale">
+                <span class="text-xl leading-none mb-0.5">⚙️</span>
+                <span class="text-[10px] font-bold">Info</span>
+            </button>
+        </nav>
+
+        <!-- ==================== MODAL EDIT PROFIL ==================== -->
+        <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+            <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 shadow-2xl space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-display font-black text-lg text-slate-900">Edit Profil Siswa</h3>
+                    <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold hover:bg-slate-200">✕</button>
+                </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan</label>
+                        <input id="input-profile-name" type="text" maxlength="20" placeholder="Contoh: Budi / Siti" class="w-full px-3.5 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-blue-500 rounded-xl text-sm font-semibold outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Avatar Lucu</label>
+                        <div id="avatar-picker" class="grid grid-cols-5 gap-2">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+                </div>
+                <button onclick="saveProfile()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-display font-black text-sm rounded-2xl shadow-md tap-scale">
+                    Simpan Profil
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== TOAST NOTIFICATION ==================== -->
+        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white px-4 py-2 rounded-full text-xs font-bold shadow-xl">
+            Notifikasi
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+    <script>
+        // Data Mata Pelajaran, Flashcard Materi, dan 5 Soal Kuis per Mapel
+        const SUBJECTS = [
+            // ---------- JENJANG SD ----------
+            {
+                id: 'sd-mtk',
+                level: 'SD',
+                title: 'Matematika Dasar',
+                shortTitle: 'Matematika',
+                icon: '📐',
+                color: 'from-blue-500 to-sky-500',
+                cardBg: 'bg-blue-50 border-blue-200',
+                desc: 'Perkalian, pembagian, pecahan, dan bangun datar.',
+                flashcards: [
+                    {
+                        title: '1. Perkalian & Pembagian',
+                        body: 'Perkalian adalah penjumlahan berulang. Contoh: 4 × 3 berarti 3 + 3 + 3 + 3 = 12. Pembagian adalah kebalikan dari perkalian.',
+                        example: 'Contoh: 24 ÷ 6 = 4 (karena 4 × 6 = 24).'
+                    },
+                    {
+                        title: '2. Pecahan Sederhana',
+                        body: 'Pecahan ditulis a/b (a = pembilang, b = penyebut). Untuk menjumlahkan pecahan berpenyebut sama, cukup jumlahkan pembilangnya.',
+                        example: 'Contoh: 2/5 + 1/5 = 3/5.'
+                    },
+                    {
+                        title: '3. Luas Bangun Datar',
+                        body: 'Luas Persegi = sisi × sisi. Luas Persegi Panjang = panjang × lebar. Luas Segitiga = ½ × alas × tinggi.',
+                        example: 'Contoh: Persegi bersisi 5 cm memiliki luas 5 × 5 = 25 cm².'
+                    }
+                ],
+                quiz: [
+                    { q: 'Berapakah hasil dari 8 × 7?', opts: ['54', '56', '64', '48'], ans: 1, exp: '8 × 7 = 56.' },
+                    { q: 'Hasil dari 2/7 + 3/7 adalah ...', opts: ['5/14', '6/7', '5/7', '1/7'], ans: 2, exp: 'Karena penyebutnya sama (7), cukup jumlahkan 2 + 3 = 5, jadi 5/7.' },
+                    { q: 'Sebuah persegi memiliki panjang sisi 6 cm. Berapa luasnya?', opts: ['24 cm²', '36 cm²', '12 cm²', '18 cm²'], ans: 1, exp: 'Luas persegi = sisi × sisi = 6 × 6 = 36 cm².' },
+                    { q: 'Berapakah hasil dari 45 ÷ 9?', opts: ['4', '6', '5', '7'], ans: 2, exp: '45 ÷ 9 = 5 karena 5 × 9 = 45.' },
+                    { q: 'Ibu membeli 3 kantong apel. Setiap kantong berisi 12 apel. Total apel ibu adalah ...', opts: ['36', '30', '24', '42'], ans: 0, exp: '3 × 12 = 36 buah apel.' }
+                ]
+            },
+            {
+                id: 'sd-indo',
+                level: 'SD',
+                title: 'Bahasa Indonesia',
+                shortTitle: 'B. Indonesia',
+                icon: '📖',
+                color: 'from-emerald-500 to-green-500',
+                cardBg: 'bg-emerald-50 border-emerald-200',
+                desc: 'Sinonim, antonim, ide pokok, dan tanda baca.',
+                flashcards: [
+                    {
+                        title: '1. Sinonim & Antonim',
+                        body: 'Sinonim adalah persamaan makna kata (contoh: pintar = pandai). Antonim adalah lawan kata (contoh: tinggi × rendah).',
+                        example: 'Contoh: Rajin bersinonim dengan tekun, berantonim dengan malas.'
+                    },
+                    {
+                        title: '2. Ide Pokok Paragraf',
+                        body: 'Ide pokok adalah gagasan utama yang menjadi inti sebuah paragraf. Biasanya terletak di kalimat pertama (deduktif) atau terakhir.',
+                        example: 'Tip: Baca kalimat pertama lalu simpulkan topik utamanya.'
+                    },
+                    {
+                        title: '3. Penggunaan Huruf Kapital',
+                        body: 'Huruf kapital dipakai di awal kalimat, nama orang, nama hari/bulan, nama kota/negara, dan judul.',
+                        example: 'Contoh: Hari Senin, Budi pergi ke Bandung.'
+                    }
+                ],
+                quiz: [
+                    { q: 'Apa antonim (lawan kata) dari kata "rajin"?', opts: ['Tekun', 'Malas', 'Cerdas', 'Cepat'], ans: 1, exp: 'Lawan kata dari rajin adalah malas.' },
+                    { q: 'Sinonim (persamaan kata) dari "gembira" adalah ...', opts: ['Sedih', 'Marah', 'Senang', 'Takut'], ans: 2, exp: 'Gembira memiliki arti yang sama dengan senang atau bahagia.' },
+                    { q: 'Tanda baca yang tepat di akhir kalimat tanya adalah ...', opts: ['Titik (.)', 'Koma (,)', 'Seru (!)', 'Tanya (?)'], ans: 3, exp: 'Kalimat tanya selalu diakhiri dengan tanda tanya (?).' },
+                    { q: 'Kalimat yang penulisan huruf kapitalnya benar adalah ...', opts: ['adi pergi ke bali.', 'Adi pergi ke Bali.', 'adi pergi ke Bali.', 'Adi Pergi Ke bali.'], ans: 1, exp: 'Awal kalimat, nama orang (Adi), dan nama tempat (Bali) diawali huruf kapital.' },
+                    { q: 'Gagasan utama dalam sebuah paragraf disebut juga ...', opts: ['Ide pokok', 'Tokoh utama', 'Amanat', 'Latar waktu'], ans: 0, exp: 'Ide pokok adalah inti atau gagasan utama dalam suatu paragraf.' }
+                ]
+            },
+            {
+                id: 'sd-ipa',
+                level: 'SD',
+                title: 'IPA (Sains)',
+                shortTitle: 'IPA',
+                icon: '🔬',
+                color: 'from-amber-400 to-orange-500',
+                cardBg: 'bg-amber-50 border-amber-200',
+                desc: 'Fotosintesis, wujud benda, dan rantai makanan.',
+                flashcards: [
+                    {
+                        title: '1. Fotosintesis Tumbuhan',
+                        body: 'Tumbuhan hijau membuat makanan sendiri di daun menggunakan cahaya matahari, air, dan karbon dioksida (CO₂).',
+                        example: 'Hasilnya adalah glukosa (makanan) dan oksigen (O₂) untuk bernapas.'
+                    },
+                    {
+                        title: '2. Perubahan Wujud Benda',
+                        body: 'Mencair (padat→cair), Membeku (cair→padat), Menguap (cair→gas), Mengembun (gas→cair).',
+                        example: 'Contoh: Es batu dibiarkan di meja akan mencair.'
+                    },
+                    {
+                        title: '3. Penggolongan Hewan',
+                        body: 'Herbivora = pemakan tumbuhan. Karnivora = pemakan daging. Omnivora = pemakan segala.',
+                        example: 'Contoh: Kelinci (herbivora), Singa (karnivora), Ayam (omnivora).'
+                    }
+                ],
+                quiz: [
+                    { q: 'Tumbuhan melakukan fotosintesis untuk menghasilkan makanan dan ...', opts: ['Oksigen', 'Asap', 'Minyak', 'Batu'], ans: 0, exp: 'Fotosintesis menghasilkan glukosa dan oksigen (O₂).' },
+                    { q: 'Air yang dimasukkan ke dalam freezer hingga menjadi es mengalami proses ...', opts: ['Mencair', 'Menguap', 'Membeku', 'Menyublim'], ans: 2, exp: 'Perubahan benda cair menjadi padat disebut membeku.' },
+                    { q: 'Hewan pemakan tumbuhan disebut ...', opts: ['Karnivora', 'Herbivora', 'Omnivora', 'Insektivora'], ans: 1, exp: 'Herbivora adalah hewan pemakan tumbuhan seperti sapi dan kelinci.' },
+                    { q: 'Organ tubuh manusia yang berfungsi memompa darah adalah ...', opts: ['Paru-paru', 'Lambung', 'Jantung', 'Ginjal'], ans: 2, exp: 'Jantung memompa darah ke seluruh tubuh.' },
+                    { q: 'Planet terdekat dengan Matahari adalah ...', opts: ['Bumi', 'Mars', 'Venus', 'Merkurius'], ans: 3, exp: 'Merkurius adalah planet pertama dan terdekat dari Matahari.' }
+                ]
+            },
+            {
+                id: 'sd-ing',
+                level: 'SD',
+                title: 'Bahasa Inggris Dasar',
+                shortTitle: 'B. Inggris',
+                icon: '🌍',
+                color: 'from-violet-500 to-purple-500',
+                cardBg: 'bg-violet-50 border-violet-200',
+                desc: 'Kosakata harian, angka, warna, dan sapaan.',
+                flashcards: [
+                    {
+                        title: '1. Greetings (Sapaan)',
+                        body: 'Good morning = Selamat pagi. Good afternoon = Selamat siang. Good night = Selamat tidur.',
+                        example: 'How are you? = Apa kabar? (Jawab: I am fine, thank you!)'
+                    },
+                    {
+                        title: '2. Colors & Numbers',
+                        body: 'Red (merah), Blue (biru), Yellow (kuning), Green (hijau). Ten (10), Twenty (20).',
+                        example: 'Contoh: "I have two red apples" = Saya punya dua apel merah.'
+                    },
+                    {
+                        title: '3. Animals (Nama Hewan)',
+                        body: 'Cat (kucing), Dog (anjing), Bird (burung), Fish (ikan), Rabbit (kelinci).',
+                        example: 'Contoh: "The bird can fly" = Burung itu bisa terbang.'
+                    }
+                ],
+                quiz: [
+                    { q: 'Apa arti dari "Good morning"?', opts: ['Selamat malam', 'Selamat pagi', 'Selamat tinggal', 'Terima kasih'], ans: 1, exp: 'Good morning artinya selamat pagi.' },
+                    { q: 'Bahasa Inggris dari warna "kuning" adalah ...', opts: ['Green', 'Blue', 'Yellow', 'Black'], ans: 2, exp: 'Yellow berarti kuning.' },
+                    { q: 'Apa bahasa Inggris dari kata "kucing"?', opts: ['Cat', 'Dog', 'Cow', 'Duck'], ans: 0, exp: 'Cat artinya kucing.' },
+                    { q: '"I go to school by bicycle." Arti "bicycle" adalah ...', opts: ['Mobil', 'Kereta', 'Sepeda', 'Pesawat'], ans: 2, exp: 'Bicycle artinya sepeda.' },
+                    { q: 'Berapakah angka "fifteen"?', opts: ['5', '15', '50', '14'], ans: 1, exp: 'Fifteen artinya 15.' }
+                ]
+            },
+
+            // ---------- JENJANG SMP ----------
+            {
+                id: 'smp-mtk',
+                level: 'SMP',
+                title: 'Matematika (Aljabar & Geometri)',
+                shortTitle: 'Matematika',
+                icon: '📊',
+                color: 'from-indigo-600 to-blue-600',
+                cardBg: 'bg-indigo-50 border-indigo-200',
+                desc: 'Persamaan linear, aljabar, dan teorema Pythagoras.',
+                flashcards: [
+                    {
+                        title: '1. Aljabar Dasar',
+                        body: 'Suku sejenis dapat dijumlahkan atau dikurangkan koefisiennya. Variabel adalah huruf (x, y) sebagai nilai yang belum diketahui.',
+                        example: 'Contoh: 3x + 5x = 8x.'
+                    },
+                    {
+                        title: '2. Persamaan Linear (PLSV)',
+                        body: 'Untuk mencari nilai x, pindahkan konstanta ke ruas lain dengan mengubah tandanya (+ menjadi −, × menjadi ÷).',
+                        example: 'Contoh: 2x + 4 = 10 → 2x = 6 → x = 3.'
+                    },
+                    {
+                        title: '3. Teorema Pythagoras',
+                        body: 'Pada segitiga siku-siku dengan sisi miring c: a² + b² = c². Tripel Pythagoras populer: (3, 4, 5) dan (6, 8, 10).',
+                        example: 'Contoh: Jika a=3, b=4, maka c = √(9+16) = √25 = 5.'
+                    }
+                ],
+                quiz: [
+                    { q: 'Sederhanakan bentuk aljabar: 4x + 3y + 2x − y', opts: ['6x + 2y', '6x + 4y', '5x + 2y', '8xy'], ans: 0, exp: '(4x + 2x) + (3y − y) = 6x + 2y.' },
+                    { q: 'Jika 2x − 4 = 10, maka nilai x adalah ...', opts: ['3', '5', '7', '6'], ans: 2, exp: '2x = 10 + 4 → 2x = 14 → x = 7.' },
+                    { q: 'Segitiga siku-siku memiliki alas 6 cm dan tinggi 8 cm. Panjang sisi miringnya adalah ...', opts: ['12 cm', '10 cm', '14 cm', '9 cm'], ans: 1, exp: 'c = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.' },
+                    { q: 'Berapa jumlah besar sudut dalam sebuah segitiga?', opts: ['90°', '180°', '270°', '360°'], ans: 1, exp: 'Jumlah ketiga sudut dalam segitiga selalu 180°.' },
+                    { q: 'Hasil dari (−5) × (−6) adalah ...', opts: ['−30', '30', '−11', '11'], ans: 1, exp: 'Negatif dikali negatif menghasilkan bilangan positif (+30).' }
+                ]
+            },
+            {
+                id: 'smp-ipa',
+                level: 'SMP',
+                title: 'IPA (Fisika & Biologi)',
+                shortTitle: 'IPA',
+                icon: '⚗️',
+                color: 'from-teal-500 to-emerald-600',
+                cardBg: 'bg-teal-50 border-teal-200',
+                desc: 'Kecepatan, gaya, sel makhluk hidup, dan ekosistem.',
+                flashcards: [
+                    {
+                        title: '1. Kecepatan (GLB)',
+                        body: 'Rumus kecepatan adalah v = s / t, di mana v = kecepatan (m/s), s = jarak (m), dan t = waktu (s).',
+                        example: 'Contoh: Jarak 100 m ditempuh dalam 20 s → v = 5 m/s.'
+                    },
+                    {
+                        title: '2. Hukum II Newton',
+                        body: 'Gaya (F) sebanding dengan massa (m) dikali percepatan (a): F = m × a. Satuan gaya adalah Newton (N).',
+                        example: 'Contoh: Benda 2 kg dengan percepatan 3 m/s² → F = 6 N.'
+                    },
+                    {
+                        title: '3. Sel Tumbuhan vs Hewan',
+                        body: 'Sel tumbuhan memiliki dinding sel dan kloroplas (untuk fotosintesis), sedangkan sel hewan tidak memilikinya.',
+                        example: 'Keduanya sama-sama memiliki inti sel (nukleus) dan membran sel.'
+                    }
+                ],
+                quiz: [
+                    { q: 'Satuan Internasional (SI) untuk gaya adalah ...', opts: ['Joule', 'Watt', 'Newton', 'Meter'], ans: 2, exp: 'Satuan gaya adalah Newton (N).' },
+                    { q: 'Sebuah sepeda menempuh jarak 120 meter dalam 10 detik. Kecepatannya adalah ...', opts: ['10 m/s', '12 m/s', '1200 m/s', '20 m/s'], ans: 1, exp: 'v = s / t = 120 / 10 = 12 m/s.' },
+                    { q: 'Bagian sel yang hanya dimiliki oleh tumbuhan untuk fotosintesis adalah ...', opts: ['Nukleus', 'Kloroplas', 'Membran sel', 'Sitoplasma'], ans: 1, exp: 'Kloroplas mengandung klorofil untuk proses fotosintesis.' },
+                    { q: 'Perpindahan panas melalui zat perantara tanpa diikuti perpindahan partikelnya disebut ...', opts: ['Konveksi', 'Radiasi', 'Konduksi', 'Evaporasi'], ans: 2, exp: 'Konduksi adalah perpindahan panas secara hantaran (misalnya sendok logam).' },
+                    { q: 'Organel sel yang berfungsi sebagai pusat pengendali seluruh aktivitas sel adalah ...', opts: ['Nukleus (Inti Sel)', 'Vakuola', 'Ribosom', 'Lisosom'], ans: 0, exp: 'Nukleus mengatur seluruh aktivitas dan menyimpan materi genetik sel.' }
+                ]
+            },
+            {
+                id: 'smp-ing',
+                level: 'SMP',
+                title: 'Bahasa Inggris',
+                shortTitle: 'B. Inggris',
+                icon: '💬',
+                color: 'from-fuchsia-500 to-purple-600',
+                cardBg: 'bg-fuchsia-50 border-fuchsia-200',
+                desc: 'Simple present tense, past tense, dan reading comprehension.',
+                flashcards: [
+                    {
+                        title: '1. Simple Present Tense',
+                        body: 'Digunakan untuk kebiasaan atau fakta. Untuk subjek He/She/It, kata kerja ditambah -s/-es.',
+                        example: 'Contoh: "She studies English every day."'
+                    },
+                    {
+                        title: '2. Simple Past Tense',
+                        body: 'Digunakan untuk kejadian di masa lampau. Menggunakan kata kerja bentuk ke-2 (Verb 2).',
+                        example: 'Contoh: "We went to the museum yesterday."'
+                    },
+                    {
+                        title: '3. Comparative Degree',
+                        body: 'Membandingkan dua hal: tambahkan "-er + than" (kata pendek) atau "more + adj + than" (kata panjang).',
+                        example: 'Contoh: "A cheetah is faster than a horse."'
+                    }
+                ],
+                quiz: [
+                    { q: 'Choose the correct verb: "She ... to school every morning."', opts: ['go', 'goes', 'went', 'going'], ans: 1, exp: 'Untuk subjek "She" di Simple Present Tense, gunakan "goes".' },
+                    { q: 'What is the past form (Verb 2) of "buy"?', opts: ['Buyed', 'Buys', 'Bought', 'Buying'], ans: 2, exp: 'Bentuk lampau (V2) dari buy adalah bought.' },
+                    { q: '"Mount Everest is ... than Mount Merapi."', opts: ['tall', 'taller', 'tallest', 'more tall'], ans: 1, exp: 'Untuk membandingkan dua gunung gunakan "taller than".' },
+                    { q: 'The opposite (antonym) of "expensive" is ...', opts: ['Cheap', 'Big', 'Fast', 'Heavy'], ans: 0, exp: 'Lawan kata expensive (mahal) adalah cheap (murah).' },
+                    { q: '"They ... football yesterday afternoon."', opts: ['play', 'plays', 'played', 'playing'], ans: 2, exp: 'Ada keterangan "yesterday", maka gunakan Simple Past Tense: played.' }
+                ]
+            },
+            {
+                id: 'smp-ips',
+                level: 'SMP',
+                title: 'IPS',
+                shortTitle: 'IPS',
+                icon: '🗺️',
+                color: 'from-orange-500 to-rose-500',
+                cardBg: 'bg-orange-50 border-orange-200',
+                desc: 'Geografi Indonesia, sejarah, dan ekonomi dasar.',
+                flashcards: [
+                    {
+                        title: '1. Letak Geografis Indonesia',
+                        body: 'Indonesia berada di antara dua benua (Asia & Australia) dan dua samudra (Hindia & Pasifik).',
+                        example: 'Posisi ini membuat Indonesia menjadi jalur perdagangan dunia.'
+                    },
+                    {
+                        title: '2. Interaksi Sosial',
+                        body: 'Hubungan timbal balik antarindividu atau kelompok. Syaratnya ada 2: kontak sosial dan komunikasi.',
+                        example: 'Contoh: Kerja kelompok di kelas dan gotong royong.'
+                    },
+                    {
+                        title: '3. Kegiatan Ekonomi',
+                        body: 'Produksi = menghasilkan barang/jasa. Distribusi = menyalurkan barang. Konsumsi = memakai/menghabiskan barang.',
+                        example: 'Contoh: Petani (produksi), sopir truk (distribusi), pembeli (konsumsi).'
+                    }
+                ],
+                quiz: [
+                    { q: 'Secara geografis, Indonesia terletak di antara dua benua yaitu ...', opts: ['Asia & Eropa', 'Asia & Australia', 'Afrika & Amerika', 'Eropa & Afrika'], ans: 1, exp: 'Indonesia diapit Benua Asia dan Benua Australia.' },
+                    { q: 'Kegiatan menyalurkan barang dari produsen ke konsumen disebut ...', opts: ['Produksi', 'Konsumsi', 'Distribusi', 'Investasi'], ans: 2, exp: 'Distribusi adalah kegiatan menyalurkan barang atau jasa.' },
+                    { q: 'Siapakah yang membacakan teks Proklamasi Kemerdekaan Indonesia?', opts: ['Soekarno', 'Moh. Hatta', 'Jenderal Sudirman', 'R.A. Kartini'], ans: 0, exp: 'Ir. Soekarno membacakan Proklamasi pada 17 Agustus 1945.' },
+                    { q: 'Ibu membeli sayuran di pasar untuk dimasak. Ibu berperan sebagai ...', opts: ['Produsen', 'Distributor', 'Konsumen', 'Eksportir'], ans: 2, exp: 'Memakai/memanfaatkan barang adalah kegiatan konsumsi (konsumen).' },
+                    { q: 'Arah mata angin di bagian atas pada sebuah peta umumnya menunjukkan arah ...', opts: ['Selatan', 'Timur', 'Barat', 'Utara'], ans: 3, exp: 'Secara standar, bagian atas peta selalu menunjuk arah Utara.' }
+                ]
+            }
+        ];
+
+        const AVATARS = ['😊', '🦁', '🐼', '🚀', '🦄', '🐱', '🦊', '🐯', '🎓', '🌟'];
+
+        // State Aplikasi (tersimpan di localStorage)
+        let state = {
+            name: 'Siswa Pintar',
+            avatar: '😊',
+            xp: 0,
+            streak: 1,
+            lastStudyDate: null,
+            level: 'SD',
+            bestScores: {} // contoh: { 'sd-mtk': 5 }
+        };
+
+        // State Kuis Aktif
+        let currentSubjectId = null;
+        let activeQuizQuestions = [];
+        let quizIndex = 0;
+        let quizCorrect = 0;
+        let quizSessionXp = 0;
+        let selectedAvatarTemp = '😊';
+
+        // --- INISIALISASI ---
+        window.onload = function () {
+            loadState();
+            updateStreak();
+            renderHeader();
+            renderHome();
+            renderAvatarPicker();
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('pintarkuy_state_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat localStorage:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('pintarkuy_state_v1', JSON.stringify(state));
+            } catch (e) {
+                console.warn('Gagal menyimpan localStorage:', e);
+            }
+        }
+
+        function updateStreak() {
+            const today = new Date().toISOString().slice(0, 10);
+            if (!state.lastStudyDate) {
+                state.streak = 1;
+                state.lastStudyDate = today;
+                saveState();
+                return;
+            }
+            if (state.lastStudyDate !== today) {
+                const last = new Date(state.lastStudyDate);
+                const now = new Date(today);
+                const diffDays = Math.round((now - last) / (1000 * 60 * 60 * 24));
+                if (diffDays === 1) {
+                    state.streak += 1;
+                } else if (diffDays > 1) {
+                    state.streak = 1;
+                }
+                state.lastStudyDate = today;
+                saveState();
+            }
+        }
+
+        // --- HEADER & TOAST ---
+        function renderHeader() {
+            document.getElementById('header-name').textContent = state.name;
+            document.getElementById('header-avatar').textContent = state.avatar;
+            document.getElementById('header-xp').textContent = state.xp;
+            document.getElementById('header-streak').textContent = state.streak;
+
+            document.getElementById('settings-name').textContent = state.name;
+            document.getElementById('settings-avatar').textContent = state.avatar;
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2200);
+        }
+
+        // --- NAVIGASI ---
+        function navigate(viewId) {
+            const views = ['home', 'subject', 'quiz-menu', 'quiz-play', 'quiz-result', 'progress', 'settings'];
+            views.forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+
+            // Update bottom nav active state
+            const navMap = { 'home': 'home', 'subject': 'home', 'quiz-menu': 'quiz-menu', 'quiz-play': 'quiz-menu', 'quiz-result': 'quiz-menu', 'progress': 'progress', 'settings': 'settings' };
+            const activeNav = navMap[viewId];
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-600');
+                btn.classList.add('text-slate-400');
+                btn.querySelector('span:last-child').classList.remove('font-extrabold');
+                btn.querySelector('span:last-child').classList.add('font-bold');
+            });
+            const activeBtn = document.getElementById(`nav-${activeNav}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-blue-600');
+                activeBtn.querySelector('span:last-child').classList.remove('font-bold');
+                activeBtn.querySelector('span:last-child').classList.add('font-extrabold');
+            }
+
+            if (viewId === 'home') renderHome();
+            if (viewId === 'quiz-menu') renderQuizMenu();
+            if (viewId === 'progress') renderProgress();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- BERANDA & PILIHAN JENJANG ---
+        function setLevel(level) {
+            state.level = level;
+            saveState();
+            renderHome();
+        }
+
+        function renderHome() {
+            const isSD = state.level === 'SD';
+            const btnSD = document.getElementById('btn-level-SD');
+            const btnSMP = document.getElementById('btn-level-SMP');
+
+            btnSD.className = `tap-scale p-3.5 rounded-2xl border-2 text-left transition shadow-sm ${isSD ? 'bg-blue-50 border-blue-500' : 'bg-white border-slate-200 hover:border-blue-300'}`;
+            btnSMP.className = `tap-scale p-3.5 rounded-2xl border-2 text-left transition shadow-sm ${!isSD ? 'bg-blue-50 border-blue-500' : 'bg-white border-slate-200 hover:border-blue-300'}`;
+
+            document.getElementById('badge-SD').classList.toggle('hidden', !isSD);
+            document.getElementById('badge-SMP').classList.toggle('hidden', isSD);
+            document.getElementById('subjects-heading').textContent = `Mata Pelajaran ${state.level}`;
+
+            const filtered = SUBJECTS.filter(s => s.level === state.level);
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = filtered.map(sub => {
+                const best = state.bestScores[sub.id];
+                const badgeScore = best !== undefined ? `${best}/5 Benar` : 'Belum kuis';
+                return `
+                    <button onclick="openSubject('${sub.id}')" class="tap-scale p-3.5 rounded-3xl border-2 ${sub.cardBg} text-left flex flex-col justify-between gap-3 shadow-xs hover:shadow-md transition">
+                        <div class="flex items-start justify-between">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${sub.color} text-white flex items-center justify-center text-2xl shadow-sm">
+                                ${sub.icon}
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80 text-slate-700">${badgeScore}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-black text-sm text-slate-900 leading-tight">${sub.shortTitle}</h4>
+                            <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${sub.desc}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // --- HALAMAN DETAIL MATA PELAJARAN (FLASHCARD) ---
+        function openSubject(subjectId) {
+            const sub = SUBJECTS.find(s => s.id === subjectId);
+            if (!sub) return;
+            currentSubjectId = subjectId;
+
+            const hero = document.getElementById('subject-hero');
+            hero.className = `p-4 rounded-3xl text-white shadow-md flex items-center gap-3.5 bg-gradient-to-r ${sub.color}`;
+            document.getElementById('subject-hero-icon').textContent = sub.icon;
+            document.getElementById('subject-hero-level').textContent = sub.level;
+            document.getElementById('subject-hero-title').textContent = sub.title;
+            document.getElementById('subject-hero-desc').textContent = sub.desc;
+
+            const fcContainer = document.getElementById('flashcards-container');
+            fcContainer.innerHTML = sub.flashcards.map(fc => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                    <h4 class="font-display font-extrabold text-sm text-blue-700">${fc.title}</h4>
+                    <p class="text-xs text-slate-700 leading-relaxed">${fc.body}</p>
+                    <div class="bg-emerald-50 border border-emerald-200/80 text-emerald-800 px-3 py-2 rounded-xl text-[11px] font-semibold">
+                        ${fc.example}
+                    </div>
+                </div>
+            `).join('');
+
+            navigate('subject');
+        }
+
+        // --- MENU KUIS CEPAT ---
+        function renderQuizMenu() {
+            const list = document.getElementById('quiz-menu-list');
+            list.innerHTML = SUBJECTS.map(sub => {
+                const best = state.bestScores[sub.id];
+                return `
+                    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${sub.color} text-white flex items-center justify-center text-xl shrink-0">
+                                ${sub.icon}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${sub.level}</span>
+                                    <h4 class="font-display font-extrabold text-sm text-slate-900 truncate">${sub.shortTitle}</h4>
+                                </div>
+                                <div class="text-[11px] text-slate-500">
+                                    5 Soal • Skor terbaik: <strong class="text-slate-700">${best !== undefined ? best + '/5' : '-'}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="startQuiz('${sub.id}')" class="tap-scale px-3.5 py-2 bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-display font-black text-xs rounded-xl shrink-0">
+                            Mulai
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- LOGIKA KUIS INTERAKTIF ---
+        function startQuiz(subjectId) {
+            const sub = SUBJECTS.find(s => s.id === subjectId);
+            if (!sub) return;
+            currentSubjectId = subjectId;
+            activeQuizQuestions = sub.quiz;
+            quizIndex = 0;
+            quizCorrect = 0;
+            quizSessionXp = 0;
+
+            document.getElementById('quiz-subject-badge').textContent = `${sub.level} • ${sub.shortTitle}`;
+            navigate('quiz-play');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const qObj = activeQuizQuestions[quizIndex];
+            const total = activeQuizQuestions.length;
+
+            document.getElementById('quiz-step-text').textContent = `Soal ${quizIndex + 1} dari ${total}`;
+            document.getElementById('quiz-xp-earned').textContent = `+${quizSessionXp} XP`;
+            document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / total) * 100}%`;
+            document.getElementById('quiz-question').textContent = qObj.q;
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optsEl = document.getElementById('quiz-options');
+            optsEl.innerHTML = qObj.opts.map((opt, idx) => `
+                <button onclick="answerQuestion(${idx})" id="opt-btn-${idx}" class="quiz-opt-btn w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-left transition tap-scale">
+                    <span class="w-7 h-7 rounded-xl bg-white border border-slate-200 flex items-center justify-center font-display font-black text-xs text-slate-700 shrink-0">${letters[idx]}</span>
+                    <span class="text-sm font-semibold text-slate-800">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function answerQuestion(chosenIdx) {
+            const qObj = activeQuizQuestions[quizIndex];
+            const isCorrect = chosenIdx === qObj.ans;
+
+            // Nonaktifkan semua tombol opsi
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-300', 'tap-scale');
+            });
+
+            // Warnai jawaban benar & salah
+            const chosenBtn = document.getElementById(`opt-btn-${chosenIdx}`);
+            const correctBtn = document.getElementById(`opt-btn-${qObj.ans}`);
+            correctBtn.className = 'quiz-opt-btn w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left';
+
+            const feedback = document.getElementById('quiz-feedback');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbText = document.getElementById('quiz-feedback-text');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                quizCorrect += 1;
+                quizSessionXp += 10;
+                state.xp += 10;
+                saveState();
+                renderHeader();
+
+                // Animasi pop pada XP badge
+                const xpBadge = document.getElementById('xp-badge');
+                xpBadge.classList.remove('animate-pop');
+                void xpBadge.offsetWidth;
+                xpBadge.classList.add('animate-pop');
+
+                feedback.className = 'p-3.5 rounded-2xl text-xs leading-relaxed border border-emerald-200 bg-emerald-50 text-emerald-900';
+                fbTitle.textContent = '🎉 Benar! +10 Bintang XP';
+            } else {
+                chosenBtn.className = 'quiz-opt-btn w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 text-left';
+                feedback.className = 'p-3.5 rounded-2xl text-xs leading-relaxed border border-rose-200 bg-rose-50 text-rose-900';
+                fbTitle.textContent = '😅 Kurang Tepat!';
+            }
+            fbText.textContent = qObj.exp;
+
+            document.getElementById('quiz-xp-earned').textContent = `+${quizSessionXp} XP`;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = quizIndex + 1 < activeQuizQuestions.length ? 'Soal Berikutnya →' : 'Lihat Hasil Kuis 🏆';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (quizIndex + 1 < activeQuizQuestions.length) {
+                quizIndex += 1;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            const total = activeQuizQuestions.length;
+            const prevBest = state.bestScores[currentSubjectId] || 0;
+            if (quizCorrect > prevBest) {
+                state.bestScores[currentSubjectId] = quizCorrect;
+                saveState();
+            }
+
+            document.getElementById('result-score').textContent = `${quizCorrect}/${total}`;
+            document.getElementById('result-xp').textContent = `+${quizSessionXp} XP`;
+
+            let emoji = '🎉', title = 'Hebat Sekali!', sub = 'Kamu menguasai materi ini dengan baik!';
+            if (quizCorrect === total) {
+                emoji = '🏆'; title = 'Sempurna 100%!'; sub = 'Luar biasa! Kamu menjawab semua soal dengan benar.';
+            } else if (quizCorrect <= 2) {
+                emoji = '💪'; title = 'Jangan Menyerah!'; sub = 'Baca ulang flashcard materi lalu coba lagi ya.';
+            }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-subtitle').textContent = sub;
+
+            navigate('quiz-result');
+        }
+
+        function exitQuiz() {
+            navigate('home');
+        }
+
+        // --- PROGRES & SKOR ---
+        function renderProgress() {
+            document.getElementById('prog-total-xp').textContent = `${state.xp} XP`;
+            document.getElementById('prog-streak').textContent = state.streak;
+
+            let rank = 'Pemula Rajin', target = 100;
+            if (state.xp >= 300) { rank = 'Juara Kelas 🌟'; target = 500; }
+            else if (state.xp >= 150) { rank = 'Pelajar Teladan'; target = 300; }
+            else if (state.xp >= 100) { rank = 'Bintang Muda'; target = 150; }
+
+            document.getElementById('prog-rank-label').textContent = rank;
+            document.getElementById('prog-next-rank').textContent = `Target: ${target} XP`;
+            const pct = Math.min(100, Math.round((state.xp / target) * 100));
+            document.getElementById('prog-rank-bar').style.width = `${pct}%`;
+
+            const list = document.getElementById('progress-scores-list');
+            list.innerHTML = SUBJECTS.map(sub => {
+                const best = state.bestScores[sub.id];
+                const pctScore = best !== undefined ? (best / 5) * 100 : 0;
+                return `
+                    <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs space-y-1.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <div class="font-bold text-slate-800 flex items-center gap-1.5">
+                                <span>${sub.icon}</span>
+                                <span>${sub.level} • ${sub.shortTitle}</span>
+                            </div>
+                            <span class="font-display font-black text-blue-600">${best !== undefined ? best + '/5' : 'Belum'}</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-400 to-green-500 rounded-full" style="width: ${pctScore}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- MODAL PROFIL ---
+        function renderAvatarPicker() {
+            const picker = document.getElementById('avatar-picker');
+            picker.innerHTML = AVATARS.map(av => `
+                <button type="button" onclick="selectAvatar('${av}')" id="av-opt-${av}" class="h-11 rounded-xl border-2 text-2xl flex items-center justify-center transition ${av === selectedAvatarTemp ? 'border-blue-500 bg-blue-50 scale-105' : 'border-slate-200 bg-slate-50'}">
+                    ${av}
+                </button>
+            `).join('');
+        }
+
+        function openProfileModal() {
+            selectedAvatarTemp = state.avatar;
+            document.getElementById('input-profile-name').value = state.name;
+            renderAvatarPicker();
+            const m = document.getElementById('profile-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeProfileModal() {
+            const m = document.getElementById('profile-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function selectAvatar(av) {
+            selectedAvatarTemp = av;
+            renderAvatarPicker();
+        }
+
+        function saveProfile() {
+            const nameVal = document.getElementById('input-profile-name').value.trim();
+            if (nameVal) state.name = nameVal;
+            state.avatar = selectedAvatarTemp;
+            saveState();
+            renderHeader();
+            closeProfileModal();
+            showToast('Profil berhasil disimpan!');
+        }
+
+        function resetProgress() {
+            state.xp = 0;
+            state.bestScores = {};
+            saveState();
+            renderHeader();
+            renderHome();
+            renderProgress();
+            showToast('Semua poin & skor telah direset.');
+        }
+    </script>
+</body>
+</html>
